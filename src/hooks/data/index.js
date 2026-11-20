@@ -1,4 +1,3 @@
-import useAffiliates from './useAffiliates';
 import useDomain from './useDomain';
 import useDomains from './useDomains';
 import useInquiries from './useInquiries';
@@ -28,7 +27,6 @@ import useOrientationVideos from './useOrientationVideos';
 import useOrientationProgress from './useOrientationProgress';
 
 export {
-  useAffiliates,
   useDocuments,
   useDomain,
   useDomains,

@@ -139,7 +139,6 @@ const html = ({
 																	<p style="margin: 0; margin-bottom: 3px;">Calendar of Events</p>
 																	<p style="margin: 0; margin-bottom: 3px;">Guides and Resources</p>
 																	<p style="margin: 0; margin-bottom: 3px;">The LP Community</p>
-																	<p style="margin: 0; margin-bottom: 3px;">Affiliate Link</p>
 																	<p style="margin: 0; margin-bottom: 3px;">Virtual Library</p>
 																	<p style="margin: 0; margin-bottom: 3px;">&nbsp;</p>
 																	<p style="margin: 0; margin-bottom: 3px;">The next step is to fill out and complete the Enrollment Form so you can begin your homeschooling journey with us.</p>
@@ -234,8 +233,6 @@ Calendar of Events
 Guides and Resources
 
 The LP Community
-
-Affiliate Link
 
 Virtual Library
 
