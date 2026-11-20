@@ -100,7 +100,7 @@ const HomeschoolAgreementDocument = ({
         The school will accept bank deposit or bank transfer, credit or debit
         card payments, over-the-counter payment, Post-dated checks, subject to
         school approval and Online payment platforms/electronic wallets (only:
-        Gcash/Union Bank, and Dragonpay);
+        Security Bank/Union Bank, and Dragonpay);
       </PolicyItem>
 
       <PolicyItem number="2" title="INSTALLMENT PAYMENT PLAN.">
