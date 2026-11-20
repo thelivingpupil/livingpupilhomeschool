@@ -4,6 +4,7 @@ import Meta from '@/components/Meta';
 import { AccountLayout } from '@/layouts/index';
 import Card from '@/components/Card';
 import { useWorkspace } from '@/providers/workspace';
+import { useGradeSubmissions } from '@/hooks/data';
 import JotFormEmbed from 'react-jotform-embed';
 import { GradeLevel } from '@prisma/client';
 import { ChevronDownIcon } from '@heroicons/react/outline';
@@ -203,6 +204,14 @@ const userUnsettledDues = [
   'carmelmd@yahoo.com.ph',
 ];
 
+const formatSubmittedDate = (value) =>
+  new Date(value).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
 const Grades = () => {
   const { workspace } = useWorkspace();
   const [formPage, setFormPage] = useState('card');
@@ -214,6 +223,10 @@ const Grades = () => {
   const isInUnsettleDuesList = userUnsettledDues.includes(
     workspace?.creator.email,
   );
+  const { data: gradeData } = useGradeSubmissions(
+    workspace && !isInUnsettleDuesList ? workspace.slug : null,
+  );
+  const termSubmissions = gradeData?.submissions || [];
   const schoolYearReportCardUrl =
     workspace?.studentRecord?.schoolYearReportCard;
   const gradeLevel = workspace?.studentRecord?.incomingGradeLevel;
@@ -282,6 +295,26 @@ const Grades = () => {
                   <ChevronDownIcon className="w-5 h-5" />
                 </div>
               </div>
+
+              {formPage === 'term' && termSubmissions.length > 0 && (
+                <div className="mt-4 space-y-3">
+                  {termSubmissions.map((submission) => (
+                    <Card key={submission.id}>
+                      <p className="font-semibold">
+                        {submission.term} grading sheet received
+                      </p>
+                      <p className="mt-1 text-sm text-gray-600">
+                        {submission.gradeLevel} · S.Y. {submission.schoolYear}{' '}
+                        · Submitted {formatSubmittedDate(submission.submittedAt)}
+                      </p>
+                      <p className="mt-2 text-sm text-gray-600">
+                        Scores are not ready yet. The grading sheet has not been
+                        read.
+                      </p>
+                    </Card>
+                  ))}
+                </div>
+              )}
 
               {showPartnerForms && !storedPartnerSchool && (
                 <p className="mt-4 text-gray-600">

@@ -33,3 +33,6 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Jotform exports contain parent emails and student names
+/data/jotform/

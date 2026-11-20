@@ -26,6 +26,7 @@ import useInventoryMovements from './useInventoryMovements';
 import useShopOrdersV2 from './useShopOrdersV2';
 import useOrientationVideos from './useOrientationVideos';
 import useOrientationProgress from './useOrientationProgress';
+import useGradeSubmissions from './useGradeSubmissions';
 
 export {
   useAffiliates,
@@ -56,4 +57,5 @@ export {
   useShopOrdersV2,
   useOrientationVideos,
   useOrientationProgress,
+  useGradeSubmissions,
 };

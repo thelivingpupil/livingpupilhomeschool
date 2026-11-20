@@ -267,8 +267,35 @@ model StudentRecord {
   cottageSlotId                    String?
   cottageSlot                      CottageSlot?  @relation(fields: [cottageSlotId], references: [id], onDelete: Restrict)
   student                          Workspace     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  gradeSubmissions                 GradeSubmission[]
 
   @@map("studentRecord")
+}
+
+model GradeSubmission {
+  id                  String                      @id @default(cuid())
+  importKey           String                      @unique
+  jotformSubmissionId String?                     @unique
+  formId              String
+  schoolYear          String
+  term                String
+  submittedAt         DateTime
+  studentName         String
+  gradeLevel          String
+  accreditation       String?
+  parentName          String?
+  parentEmail         String
+  documentationLink   String?
+  gradingSheetUrl     String?
+  studentRecordId     String?
+  matchStatus         GradeSubmissionMatchStatus  @default(UNMATCHED)
+  scoresStatus        GradeSubmissionScoresStatus @default(PENDING_FILE)
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+  studentRecord       StudentRecord?              @relation(fields: [studentRecordId], references: [id], onDelete: SetNull)
+
+  @@index([studentRecordId])
+  @@map("gradeSubmissions")
 }
 
 model CottageSlot {
@@ -882,6 +909,16 @@ enum PartnerSchool {
   HOMELIFE_ACADEMY
   HOMELIFE_KAIROS
   HOMELIFE_MANDAUE
+}
+
+enum GradeSubmissionMatchStatus {
+  MATCHED
+  UNMATCHED
+  AMBIGUOUS
+}
+
+enum GradeSubmissionScoresStatus {
+  PENDING_FILE
 }
 
 enum CottageSlotGradeTarget {
