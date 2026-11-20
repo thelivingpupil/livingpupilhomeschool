@@ -18,7 +18,8 @@ export const PaymentPoliciesText = ({ inModal = false }) => (
         <strong>ACCEPTED MODE OF PAYMENT.</strong> The school will accept bank
         deposit or bank transfer, credit or debit card payments, over-the-counter
         payment, Post-dated checks, subject to school approval and Online payment
-        platforms/electronic wallets (only: Gcash/Union Bank, and Dragonpay);
+        platforms/electronic wallets (only: Security Bank/Union Bank, and
+        Dragonpay);
       </li>
       <li>
         <strong>INSTALLMENT PAYMENT PLAN.</strong> Families availing of

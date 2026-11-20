@@ -809,39 +809,40 @@ const Shop = ({ categories, items }) => {
                       </div>
                     </div>
 
-                    {/* GCash Option */}
-                    <div className="border-2 border-gray-200 rounded-lg p-4 hover:border-green-500 transition-colors">
+                    {/* Security Bank Option */}
+                    <div className="border-2 border-gray-200 rounded-lg p-4 hover:border-blue-700 transition-colors">
                       <div className="text-center mb-4">
                         <div className="flex items-center justify-center mb-2">
                           <div
                             className="w-12 h-12 rounded-lg flex items-center justify-center"
-                            style={{ backgroundColor: '#3B82F6' }}
+                            style={{ backgroundColor: '#005EB8' }}
                           >
                             <span className="text-white text-lg font-bold">
-                              GC
+                              SB
                             </span>
                           </div>
                         </div>
                         <h3 className="text-lg font-semibold text-gray-800">
-                          GCash
+                          Security Bank
                         </h3>
                       </div>
 
                       <div className="mt-4 text-center">
                         <img
-                          src="/files/qr/gcash_qr.png"
-                          alt="GCash QR Code"
-                          className="w-full h-64 mx-auto border border-gray-300 rounded object-contain"
+                          src="/files/qr/security_bank_qr.png"
+                          alt="Security Bank QR Code"
+                          className="w-full max-w-[260px] h-auto mx-auto border border-gray-300 rounded"
                         />
                         <div className="mt-2 space-y-2">
                           <button
                             onClick={() => {
                               const link = document.createElement('a');
-                              link.href = '/files/qr/gcash_qr.png';
-                              link.download = 'gcash-qr.png';
+                              link.href = '/files/qr/security_bank_qr.png';
+                              link.download = 'security-bank-qr.png';
                               link.click();
                             }}
-                            className="w-full py-2 px-3 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm"
+                            className="w-full py-2 px-3 text-white rounded hover:opacity-90 transition-colors text-sm"
+                            style={{ backgroundColor: '#005EB8' }}
                           >
                             Download QR Code
                           </button>
@@ -857,7 +858,7 @@ const Shop = ({ categories, items }) => {
                     <ol className="list-decimal list-inside space-y-1 text-sm text-blue-700">
                       <li>
                         Choose your preferred payment method (Union Bank or
-                        GCash)
+                        Security Bank)
                       </li>
                       <li>Scan the QR code or transfer the exact amount</li>
                       <li>
