@@ -186,7 +186,6 @@ const userUnsettledDues = [
   'ivarsmukbang@gmail.com',
   'belgarjobelle@gmail.com',
   'maidy.cramales@yahoo.com',
-  'janvincent.buhion@gmail.com',
   'iraguedan@gmail.com',
   'jlois.tiano@gmail.com',
   'shennafaitht@gmail.com',
