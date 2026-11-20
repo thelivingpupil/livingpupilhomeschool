@@ -48,11 +48,6 @@ const sidebarMenu = () => [
         },
       },
       {
-        name: 'Affiliate Link',
-        path: `/account/affiliate`,
-        showDefault: true,
-      },
-      {
         name: 'Virtual Library',
         path: `/account/library`,
         showDefault: false,

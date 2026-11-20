@@ -1,4 +1,3 @@
-import useAffiliates from './useAffiliates';
 import useDomain from './useDomain';
 import useDomains from './useDomains';
 import useInquiries from './useInquiries';
@@ -29,7 +28,6 @@ import useOrientationProgress from './useOrientationProgress';
 import useGradeSubmissions from './useGradeSubmissions';
 
 export {
-  useAffiliates,
   useDocuments,
   useDomain,
   useDomains,
