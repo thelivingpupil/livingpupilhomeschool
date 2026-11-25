@@ -165,7 +165,6 @@ const userUnsettledDues = [
   'fudge_wik3@yahoo.com',
   'ginalynpebida1984@gmail.com',
   'raine.rosales1021@gmail.com',
-  'shaigimao@gmail.com',
   'creator.klariza@gmail.com',
   'hlynrs18@gmail.com',
   'shengdizon21@gmail.com',
