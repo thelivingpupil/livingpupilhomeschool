@@ -170,7 +170,6 @@ const userUnsettledDues = [
   'shengdizon21@gmail.com',
   'trinah_saguiguit@yahoo.com',
   'unadaphneramirez@gmail.com',
-  'mark.elle11@gmail.com',
   'ietyayangpaqs10@gmail.com',
   'almamikai@gmail.com',
   'dfmbanaag@gmail.com',
