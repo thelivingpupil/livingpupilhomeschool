@@ -232,6 +232,7 @@ model StudentRecord {
   liveBirthCertificate             String?
   reportCard                       String?
   schoolYearReportCard             String?
+  gradesDisabled                   Boolean       @default(false)
   previousSchoolType               PreviousSchoolType?
   gapYearAgreement                 String?
   lrnProvisionForm                 String?

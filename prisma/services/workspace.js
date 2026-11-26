@@ -543,6 +543,7 @@ export const getWorkspace = async (id, email, slug) => {
           liveBirthCertificate: true,
           reportCard: true,
           schoolYearReportCard: true,
+          gradesDisabled: true,
           previousSchoolType: true,
           gapYearAgreement: true,
           lrnProvisionForm: true,
