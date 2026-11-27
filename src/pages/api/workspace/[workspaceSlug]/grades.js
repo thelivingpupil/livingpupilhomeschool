@@ -20,8 +20,10 @@ const handler = async (req, res) => {
           .json({ errors: { error: { msg: 'Workspace not found' } } });
       }
 
-      const submissions = await getStudentGradeSubmissions(workspace.id);
-      res.status(200).json({ data: { submissions } });
+      const { submissions, report } = await getStudentGradeSubmissions(
+        workspace.id
+      );
+      res.status(200).json({ data: { submissions, report } });
     } catch (error) {
       res.status(500).json({ errors: { error: { msg: error.message } } });
     }

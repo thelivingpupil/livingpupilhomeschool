@@ -3,6 +3,7 @@ import Content from '@/components/Content/index';
 import Meta from '@/components/Meta';
 import { AccountLayout } from '@/layouts/index';
 import Card from '@/components/Card';
+import GradeReport from '@/components/GradeReport';
 import { useWorkspace } from '@/providers/workspace';
 import { useGradeSubmissions } from '@/hooks/data';
 import JotFormEmbed from 'react-jotform-embed';
@@ -76,6 +77,7 @@ const Grades = () => {
     workspace && !gradesDisabled ? workspace.slug : null,
   );
   const termSubmissions = gradeData?.submissions || [];
+  const gradeReport = gradeData?.report;
   const schoolYearReportCardUrl =
     workspace?.studentRecord?.schoolYearReportCard;
   const gradeLevel = workspace?.studentRecord?.incomingGradeLevel;
@@ -157,8 +159,9 @@ const Grades = () => {
                         · Submitted {formatSubmittedDate(submission.submittedAt)}
                       </p>
                       <p className="mt-2 text-sm text-gray-600">
-                        Scores are not ready yet. The grading sheet has not been
-                        read.
+                        {submission.scoresStatus === 'READ'
+                          ? 'Scores are ready. Choose Card to see them.'
+                          : 'Scores are not ready yet. The grading sheet has not been read.'}
                       </p>
                     </Card>
                   ))}
@@ -196,6 +199,16 @@ const Grades = () => {
 
               {formPage === 'card' && (
                 <div className="mt-4 space-y-4">
+                  {gradeReport && (
+                    <GradeReport
+                      report={gradeReport}
+                      reportCardHref={
+                        gradeReport.layout
+                          ? `/account/${workspace.slug}/report-card`
+                          : null
+                      }
+                    />
+                  )}
                   {schoolYearReportCardUrl ? (
                     <>
                       <div className="w-full min-h-[600px] border rounded overflow-hidden bg-gray-50">

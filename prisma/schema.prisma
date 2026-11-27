@@ -291,6 +291,8 @@ model GradeSubmission {
   studentRecordId     String?
   matchStatus         GradeSubmissionMatchStatus  @default(UNMATCHED)
   scoresStatus        GradeSubmissionScoresStatus @default(PENDING_FILE)
+  scores              Json?
+  scoresReadAt        DateTime?
   createdAt           DateTime                    @default(now())
   updatedAt           DateTime                    @updatedAt
   studentRecord       StudentRecord?              @relation(fields: [studentRecordId], references: [id], onDelete: SetNull)
@@ -920,6 +922,9 @@ enum GradeSubmissionMatchStatus {
 
 enum GradeSubmissionScoresStatus {
   PENDING_FILE
+  READ
+  NEEDS_REVIEW
+  UNREADABLE
 }
 
 enum CottageSlotGradeTarget {
