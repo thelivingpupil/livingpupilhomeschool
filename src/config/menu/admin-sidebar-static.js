@@ -3,6 +3,7 @@ import {
   AdjustmentsIcon,
   BadgeCheckIcon,
   CashIcon,
+  BanIcon,
   ClipboardListIcon,
   CollectionIcon,
   CreditCardIcon,
@@ -70,12 +71,6 @@ const adminSidebarMenu = () => [
         showDefault: true,
       },
       {
-        name: 'Enrollment',
-        icon: CreditCardIcon,
-        path: `/account/admin/transactions`,
-        showDefault: true,
-      },
-      {
         name: 'Broadcast',
         icon: InboxIcon,
         path: `/account/admin/broadcast`,
@@ -91,6 +86,23 @@ const adminSidebarMenu = () => [
         name: 'Parent Training',
         icon: UsersIcon,
         path: `/account/admin/parent-training`,
+        showDefault: true,
+      },
+    ],
+  },
+  {
+    name: 'Finance',
+    menuItems: [
+      {
+        name: 'Disabled Grades',
+        icon: BanIcon,
+        path: `/account/admin/finance/disabled-grades`,
+        showDefault: true,
+      },
+      {
+        name: 'Enrollment',
+        icon: CreditCardIcon,
+        path: `/account/admin/transactions`,
         showDefault: true,
       },
     ],

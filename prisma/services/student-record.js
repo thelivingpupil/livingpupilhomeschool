@@ -475,6 +475,7 @@ export const getStudentRecords = async () =>
       idPictureFront: true,
       idPictureBack: true,
       discount: true,
+      gradesDisabled: true,
       studentStatus: true,
       signature: true,
       enrollmentAgreementSignature: true,
@@ -700,6 +701,15 @@ export const updateStudentRecord = async (studentId, studentNewData) => {
 
   return updated;
 };
+
+export const updateGradesDisabledMany = async (studentIds, gradesDisabled) =>
+  await prisma.studentRecord.updateMany({
+    data: { gradesDisabled },
+    where: {
+      studentId: { in: studentIds },
+      deletedAt: null,
+    },
+  });
 
 export const updateStudentStatus = async (studentId, newStudentStatus) =>
   await prisma.studentRecord.update({
